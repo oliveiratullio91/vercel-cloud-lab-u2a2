@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Demonstração acadêmica de uma aplicação web e sua função executada na Vercel.">
+  <meta name="theme-color" content="#0b0c10">
+  <title>Cloud Lab • Tassiana e Tullio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="/" aria-label="Cloud Lab, início"><span class="brand-mark" aria-hidden="true">C</span> Cloud Lab</a>
+    <span class="course">COMPUTAÇÃO EM NUVEM <span>U2A2</span></span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <p class="eyebrow">VERCEL EM FUNCIONAMENTO</p>
+      <h1 id="title">O navegador pergunta.<br><span>O servidor responde.</span></h1>
+      <p class="intro">Uma página web consulta uma função Node.js. Cada clique busca novos dados do ambiente que executou a requisição.</p>
+      <div class="hero-actions">
+        <button id="consultar" type="button">Consultar a API <span aria-hidden="true">↗</span></button>
+        <a href="/api/info" target="_blank" rel="noopener">Abrir /api/info <span aria-hidden="true">↗</span></a>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Aguardando consulta. Nenhum dado foi recebido.</p>
+      <div id="query-id-row" class="query-id-row" hidden>
+        <code id="query-id"></code>
+        <button id="copy-id" type="button" aria-label="Copiar ID da consulta">Copiar ID</button>
+      </div>
+      <p id="copy-status" class="copy-status" role="status"></p>
+    </section>
+
+    <section aria-label="Dados retornados pela função" class="result-section">
+      <div class="section-head"><h2>Resposta do servidor</h2><span id="platform" class="platform">Execução não verificada</span></div>
+      <div class="metrics">
+        <div><p class="label">REGIÃO DE EXECUÇÃO</p><p id="region" class="metric">—</p><p id="region-note" class="metric-note">Informada pelo servidor</p></div>
+        <div><p class="label">AMBIENTE</p><p id="environment" class="metric">—</p><p class="metric-note">Production, Preview ou local</p></div>
+        <div><p class="label">IDA E VOLTA DA CONSULTA</p><p id="latency" class="metric">—</p><p class="metric-note">Rede + servidor + leitura da resposta</p></div>
+        <div><p class="label">HORÁRIO DO SERVIDOR</p><p id="time" class="metric small">—</p><p id="date" class="metric-note">Exibição em UTC</p></div>
+      </div>
+      <div class="message-block">
+        <p class="label">MENSAGEM CONFIGURADA NO AMBIENTE</p>
+        <p id="message" class="message">A mensagem aparecerá depois da consulta.</p>
+        <p class="message-hint">Variável <code>DEMO_MENSAGEM</code>. Este campo é público, próprio para uma frase de apresentação.</p>
+      </div>
+      <details id="json-details">
+        <summary>Ver resposta JSON completa <span id="version"></span></summary>
+        <pre id="json">Nenhuma resposta recebida.</pre>
+      </details>
+    </section>
+
+    <section class="explain" aria-labelledby="how-title">
+      <div><p class="eyebrow">O QUE A DEMONSTRAÇÃO MOSTRA</p><h2 id="how-title">Frontend e backend,<br>no mesmo projeto.</h2></div>
+      <ol>
+        <li><span>01</span><div><h3>A página abre no navegador</h3><p>HTML, CSS e JavaScript formam a interface. Na Vercel, os arquivos estáticos são distribuídos pela CDN.</p></div></li>
+        <li><span>02</span><div><h3>O clique faz uma requisição HTTP</h3><p>O navegador chama <code>/api/info</code>. A função lê o horário e as variáveis do seu ambiente de execução.</p></div></li>
+        <li><span>03</span><div><h3>O servidor devolve JSON</h3><p>A interface exibe os dados recebidos. A resposta usa <code>no-store</code> para não reutilizar um resultado em cache.</p></div></li>
+      </ol>
+    </section>
+    <aside class="note">Esta demonstração não usa banco de dados e não mantém um histórico. A região exibida pertence à função, não à localização do visitante. O modo local executa o mesmo código no computador.</aside>
+  </main>
+  <footer class="wrap"><span>Atividade U2A2 · Serviços de Cloud Computing</span><span>Tassiana Oliveira &amp; Tullio Oliveira</span></footer>
+</body>
+</html>
