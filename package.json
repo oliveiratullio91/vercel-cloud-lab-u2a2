@@ -1,0 +1,12 @@
+{
+  "name": "vercel-cloud-lab-u2a2",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Demonstração acadêmica de frontend estático e Vercel Function",
+  "engines": { "node": "24.x" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local scripts/local-server.mjs",
+    "dev": "node --env-file-if-exists=.env.local scripts/local-server.mjs"
+  }
+}
